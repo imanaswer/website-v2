@@ -119,7 +119,7 @@ export function AlumniPage({ onNavigate }) {
     <div>
       <PageHero onNavigate={onNavigate} crumb="Alumni" eyebrow="Alumni"
         title="Where our students go next"
-        lead="The Sri Gujarati Vidyalaya community reaches far beyond Mananchira. We are gathering the stories of those who began their journey here."
+        lead="The Sri Gujarati Vidyalaya community reaches far beyond Kozhikode. We are gathering the stories of those who began their journey here."
         image={HERO} />
       <Intro />
       <AlumniGrid />

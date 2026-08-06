@@ -35,7 +35,7 @@ function Story({ onNavigate }) {
                 Today it remains a Kerala Government-recognised, unaided, English-medium and
                 co-educational school — standing among the institutions that bring quality and
                 learning together, with dedicated faculty and facilities set in a serene,
-                eco-friendly campus near Mananchira.
+                eco-friendly campus on Beach Road.
               </p>
             </Reveal>
             <Reveal delay={140}>
@@ -87,7 +87,7 @@ function Timeline() {
     { year: "1869",        t: "The school is founded",   d: "The Gujarati community establishes the school to educate the children of Kozhikode." },
     { year: "1860s–1900s", t: "Roots take hold",         d: "Registered under the Societies Act, 1860, the Association builds a lasting institution." },
     { year: "Mid-1900s",   t: "Government recognition",  d: "Becomes a Kerala Government-recognised, English-medium school." },
-    { year: "1990s",       t: "A serene new campus",     d: "Grows into an eco-friendly campus near Mananchira, balancing heritage with modern facilities." },
+    { year: "1990s",       t: "A serene new campus",     d: "Grows into an eco-friendly campus on Beach Road, balancing heritage with modern facilities." },
     { year: "Today",       t: "Higher Secondary",        d: "Science and Commerce streams, modern laboratories and a living legacy of over a century and a half." },
   ];
   return (

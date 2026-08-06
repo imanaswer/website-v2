@@ -47,7 +47,7 @@ export function SiteHeader({ current, onNavigate }) {
               <Icon name="phone" size={14} /> 0495 236 5215
             </a>
             <span style={{ display: "inline-flex", gap: "0.4rem", alignItems: "center", opacity: 0.85 }}>
-              <Icon name="map-pin" size={14} /> Mananchira, Kozhikode
+              <Icon name="map-pin" size={14} /> Beach Road, Kozhikode
             </span>
             <span className="lang-desktop"><LanguageSwitcher variant="bar" /></span>
           </div>

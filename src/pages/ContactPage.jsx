@@ -13,7 +13,7 @@ const IMG = {
 
 function Details() {
   const rows = [
-    { k: "Address", v: ["Beach Road, Mananchira", "Kozhikode, Kerala 673032"] },
+    { k: "Address", v: ["Beach Road", "Kozhikode, Kerala 673032"] },
     { k: "Phone",   v: ["0495 236 5215"] },
     { k: "Hours",   v: ["Monday – Saturday", "9:00 am – 4:00 pm"] },
     { k: "Email",   v: ["info@srigujaratividyalaya.com", "admissions@srigujaratividyalaya.com"] },
@@ -82,13 +82,14 @@ function VisitAndMap() {
           <Reveal delay={120}>
             <div className="photo-frame" style={{ overflow: "hidden", height: "100%", minHeight: 380, position: "relative", background: "var(--surface-sunken)" }}>
               <iframe
-                title="Map to Sri Gujarati Vidyalaya, Mananchira, Kozhikode"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=75.77%2C11.24%2C75.80%2C11.27&layer=mapnik&marker=11.2588%2C75.7804"
+                title="Map to Sri Gujarati Vidyalaya, Beach Road, Kozhikode"
+                src="https://www.google.com/maps?q=Sri+Gujarati+Vidyalaya,+Beach+Road,+Kozhikode,+Kerala+673032&output=embed"
+                loading="lazy"
                 style={{ width: "100%", height: "100%", border: 0, filter: "saturate(0.8) sepia(0.06)" }}
               />
               <div style={{ position: "absolute", left: 16, bottom: 16, background: "var(--surface-card)", padding: "0.85rem 1.1rem", boxShadow: "var(--shadow-md)", display: "flex", gap: "0.7rem", alignItems: "center", border: "1px solid var(--border-subtle)" }}>
                 <Icon name="map-pin" weight="fill" size={20} style={{ color: "var(--maroon-700)" }} />
-                <span style={{ fontFamily: "var(--font-sans)", fontSize: "0.95rem", fontWeight: 600 }}>Mananchira, Kozhikode</span>
+                <span style={{ fontFamily: "var(--font-sans)", fontSize: "0.95rem", fontWeight: 600 }}>Beach Road, Kozhikode</span>
               </div>
             </div>
           </Reveal>
@@ -133,7 +134,7 @@ export function ContactPage({ onNavigate }) {
   return (
     <div>
       <PageHero onNavigate={onNavigate} crumb="Contact" eyebrow="Get in Touch"
-        title="Visit us at Mananchira"
+        title="Visit us on Beach Road"
         lead="Questions about admissions, a campus visit, or careers at Sri Gujarati Vidyalaya — reach out, and we'll respond promptly."
         image={IMG.campus} />
       <Details />

@@ -2,7 +2,7 @@
 
 # Sri Gujarati Vidyalaya — Higher Secondary School
 
-**A heritage school website (est. 1869, Mananchira, Kozhikode) with a built-in admin CMS.**
+**A heritage school website (est. 1869, Beach Road, Kozhikode) with a built-in admin CMS.**
 
 React + Vite · Vercel Serverless Functions · Supabase (Postgres + Storage)
 

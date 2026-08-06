@@ -67,7 +67,7 @@ function Hero({ onNavigate }) {
         <Reveal>
           <div className="label label--on-dark" style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
             <span style={{ width: 28, height: 1.5, background: "var(--gold-400)", display: "inline-block" }} />
-            Established 1869 · Mananchira, Kozhikode
+            Established 1869 · Beach Road, Kozhikode
           </div>
         </Reveal>
         <Reveal delay={90}>
@@ -163,7 +163,7 @@ function Intro({ onNavigate }) {
 function HeritageBand() {
   const facts = [
     { k: "Founded",     v: "1869" },
-    { k: "Location",    v: "Mananchira, Kozhikode" },
+    { k: "Location",    v: "Beach Road, Kozhikode" },
     { k: "Recognition", v: "Kerala Government" },
     { k: "Medium",      v: "English · Co-educational" },
   ];
@@ -265,7 +265,7 @@ function Campus({ onNavigate }) {
             <div>
               <div className="label">The Campus</div>
               <h2 style={{ fontSize: "var(--text-section)", fontWeight: 400, margin: "1rem 0 1.4rem", maxWidth: "18ch" }}>
-                A green, calm campus near Mananchira
+                A green, calm campus on Beach Road
               </h2>
               <p className="measure" style={{ fontFamily: "var(--font-sans)", fontSize: "1.18rem", lineHeight: 1.7, color: "var(--text-secondary)", marginBottom: "2rem" }}>
                 Everything a young mind needs to flourish — laboratories, library, sport and the open
@@ -393,7 +393,7 @@ function AdmissionsCTA({ onNavigate }) {
               </h2>
               <p className="measure-narrow" style={{ fontFamily: "var(--font-sans)", fontSize: "1.18rem", lineHeight: 1.7, color: "var(--text-secondary)", marginTop: "1.2rem" }}>
                 Enquiries for the coming year are open. We warmly welcome families to visit our
-                campus at Mananchira.
+                campus on Beach Road.
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "1.1rem", alignItems: "flex-start" }}>

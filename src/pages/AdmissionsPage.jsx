@@ -50,7 +50,7 @@ function EnquiryForm() {
   const contacts = [
     { k: "Call",  v: "0495 236 5215" },
     { k: "Email", v: "admissions@srigujaratividyalaya.com" },
-    { k: "Visit", v: "Beach Road, Mananchira, Kozhikode" },
+    { k: "Visit", v: "Beach Road, Kozhikode" },
   ];
   return (
     <section className="section" style={{ background: "var(--surface-raised)" }}>

@@ -1,7 +1,7 @@
 # Sri Gujarati Vidyalaya — Website Overview
 
 *A summary of the new school website, prepared for the Principal's review.*
-*Established 1869 · Mananchira, Kozhikode*
+*Established 1869 · Beach Road, Kozhikode*
 
 ---
 

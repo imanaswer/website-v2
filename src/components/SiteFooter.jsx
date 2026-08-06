@@ -47,7 +47,7 @@ export function SiteFooter({ onNavigate }) {
         ])}
         {col("Contact", [
           { label: "0495 236 5215" },
-          { label: "Beach Rd, Mananchira" },
+          { label: "Beach Road" },
           { label: "Kozhikode, Kerala 673032" },
         ])}
       </div>

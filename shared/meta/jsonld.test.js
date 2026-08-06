@@ -9,7 +9,7 @@ const base = {
   role: "Physics Teacher",
   description: "Teach physics to senior students.",
   type: "Full-time",
-  location: "Mananchira",
+  location: "Beach Road",
   created_at: "2026-06-01T00:00:00.000Z",
 };
 

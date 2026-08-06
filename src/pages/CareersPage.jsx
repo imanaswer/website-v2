@@ -18,7 +18,7 @@ function fmtDate(d) {
 function Why() {
   const reasons = [
     { icon: "buildings",  t: "A heritage institution", d: "Teach at a school that has educated Kozhikode since 1869 — backed by a long-standing charitable Association." },
-    { icon: "tree",       t: "A serene campus",        d: "An eco-friendly campus near Mananchira, with laboratories, library, sport and the open air." },
+    { icon: "tree",       t: "A serene campus",        d: "An eco-friendly campus on Beach Road, with laboratories, library, sport and the open air." },
     { icon: "users-three", t: "A school that knows its children", d: "Small enough to know every child, with a culture of warmth, rigour and humility." },
   ];
   return (
