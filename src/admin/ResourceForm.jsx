@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Input } from "../components/Input";
 import { Checkbox } from "../components/Checkbox";
@@ -8,6 +8,7 @@ import { Img } from "../components/Img";
 import { api, uploadFile } from "./lib/api.js";
 import { Notice } from "./ui/Notice.jsx";
 import { Label } from "../components/Ed";
+import { posFromFraction, posToPercent, normalizePos } from "../../shared/photo-pos.js";
 
 const lbl = { fontFamily: "var(--font-sans)", fontSize: "0.8125rem", fontWeight: 600, color: "var(--text-primary)" };
 const hintStyle = { fontFamily: "var(--font-sans)", fontSize: "0.75rem", color: "var(--text-muted)" };
@@ -114,6 +115,8 @@ export function ResourceForm({ resource }) {
               field={field}
               value={form[field.name]}
               onChange={(v) => set(field.name, v)}
+              pos={field.posName ? form[field.posName] : undefined}
+              onPosChange={field.posName ? (v) => set(field.posName, v) : undefined}
               uploading={uploadingField === field.name}
               onUpload={(file) => onUpload(field, file)}
             />
@@ -130,7 +133,7 @@ export function ResourceForm({ resource }) {
   );
 }
 
-function Field({ field, value, onChange, uploading, onUpload }) {
+function Field({ field, value, onChange, pos, onPosChange, uploading, onUpload }) {
   if (field.type === "textarea") {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
@@ -161,7 +164,7 @@ function Field({ field, value, onChange, uploading, onUpload }) {
   }
 
   if (field.type === "image") {
-    return <ImageField field={field} value={value} onChange={onChange} uploading={uploading} onUpload={onUpload} />;
+    return <ImageField field={field} value={value} onChange={onChange} pos={pos} onPosChange={onPosChange} uploading={uploading} onUpload={onUpload} />;
   }
 
   const type = field.type === "number" ? "number" : field.type === "url" ? "url" : field.type === "date" ? "date" : "text";
@@ -171,12 +174,54 @@ function Field({ field, value, onChange, uploading, onUpload }) {
   );
 }
 
-function ImageField({ field, value, onChange, uploading, onUpload }) {
+/* Drag-to-reframe. The point under the cursor becomes the photo's focal point
+ * (CSS object-position), so the file itself is never re-cropped or re-uploaded.
+ * The preview is square to match the listing cards; profile pages crop the same
+ * photo to 4/5, so one focal point serves both. */
+function FocalPicker({ src, pos, onChange }) {
+  const boxRef = useRef(null);
+  const [dragging, setDragging] = useState(false);
+  const { x, y } = posToPercent(pos);
+
+  const pick = (e) => {
+    const box = boxRef.current?.getBoundingClientRect();
+    if (!box) return;
+    onChange(posFromFraction((e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height));
+  };
+
+  return (
+    <div
+      ref={boxRef}
+      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); pick(e); }}
+      onPointerMove={(e) => { if (dragging) pick(e); }}
+      onPointerUp={(e) => { e.currentTarget.releasePointerCapture(e.pointerId); setDragging(false); }}
+      onPointerCancel={() => setDragging(false)}
+      className="photo-frame"
+      style={{ width: 180, aspectRatio: "1/1", position: "relative", overflow: "hidden",
+               cursor: dragging ? "grabbing" : "grab", touchAction: "none", userSelect: "none" }}
+      title="Drag to choose what stays in view"
+    >
+      <Img src={src} position={pos} alt="" style={{ width: "100%", height: "100%" }} />
+      <span
+        aria-hidden="true"
+        style={{ position: "absolute", left: `${x}%`, top: `${y}%`, width: 22, height: 22,
+                 transform: "translate(-50%,-50%)", borderRadius: "50%",
+                 border: "2px solid rgba(255,255,255,0.95)", boxShadow: "0 0 0 1px rgba(0,0,0,0.45)",
+                 pointerEvents: "none" }}
+      />
+    </div>
+  );
+}
+
+function ImageField({ field, value, onChange, pos, onPosChange, uploading, onUpload }) {
+  const canReframe = !!onPosChange && !!value;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
       <label style={lbl}>{field.label}</label>
       <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
-        {value ? (
+        {canReframe ? (
+          <FocalPicker src={value} pos={pos} onChange={onPosChange} />
+        ) : value ? (
           <div className="photo photo-frame" style={{ width: 120 }}>
             <Img src={value} alt="" style={{ aspectRatio: "4/3" }} />
           </div>
@@ -193,11 +238,19 @@ function ImageField({ field, value, onChange, uploading, onUpload }) {
             </span>
           </label>
           {value && (
-            <button type="button" onClick={() => onChange("")} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--text-muted)", fontFamily: "var(--font-sans)", fontSize: "0.82rem", textAlign: "left" }}>
+            <button type="button" onClick={() => { onChange(""); if (onPosChange) onPosChange(""); }} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--text-muted)", fontFamily: "var(--font-sans)", fontSize: "0.82rem", textAlign: "left" }}>
               Remove photo
             </button>
           )}
+          {canReframe && normalizePos(pos) && (
+            <button type="button" onClick={() => onPosChange("")} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--text-muted)", fontFamily: "var(--font-sans)", fontSize: "0.82rem", textAlign: "left" }}>
+              Reset framing
+            </button>
+          )}
           <span style={hintStyle}>JPG, PNG or WebP · up to 3 MB</span>
+          {canReframe && (
+            <span style={hintStyle}>Drag on the photo to choose what stays in view. The same point is used on the listing and profile pages.</span>
+          )}
         </div>
       </div>
     </div>

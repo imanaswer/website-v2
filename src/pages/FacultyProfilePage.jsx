@@ -63,6 +63,7 @@ export function FacultyProfilePage({ onNavigate }) {
       name={f.name}
       role={role}
       photo={f.photo_url}
+      photoPos={f.photo_pos}
       facts={facts}
       lead={f.bio}
       details={details}

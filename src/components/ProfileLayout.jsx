@@ -14,7 +14,7 @@ import { TextLink } from "./Ed";
  *
  * Empty facts/details are dropped so a sparse profile never shows blank rows.
  */
-export function ProfileLayout({ crumb, name, role, photo, facts = [], lead, highlight, details = [], backLabel, onBack }) {
+export function ProfileLayout({ crumb, name, role, photo, photoPos, facts = [], lead, highlight, details = [], backLabel, onBack }) {
   const realFacts = facts.filter((f) => f && f.value);
   const realDetails = details.filter((d) => d && Array.isArray(d.items) && d.items.length);
 
@@ -29,7 +29,7 @@ export function ProfileLayout({ crumb, name, role, photo, facts = [], lead, high
 
         <div className="profile-grid">
           <aside className="profile-rail">
-            <Img className="profile-photo" src={photo} alt={role ? `${name}, ${role}` : name} style={{ aspectRatio: "4/5" }} />
+            <Img className="profile-photo" src={photo} position={photoPos} alt={role ? `${name}, ${role}` : name} style={{ aspectRatio: "4/5" }} />
             <div>
               {crumb && <div className="profile-crumb">{crumb}</div>}
               <h1 className="profile-name">{name}</h1>

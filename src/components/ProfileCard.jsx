@@ -9,7 +9,7 @@ export function ProfileCard({ person, basePath }) {
   const inner = (
     <figure style={{ margin: 0 }}>
       <div className="photo photo-frame">
-        <Img src={person.photo} alt={person.role ? `${person.name}, ${person.role}` : person.name} style={{ aspectRatio: "1/1" }} />
+        <Img src={person.photo} position={person.photoPos} alt={person.role ? `${person.name}, ${person.role}` : person.name} style={{ aspectRatio: "1/1" }} />
       </div>
       <figcaption style={{ marginTop: "0.9rem" }}>
         <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.2rem", color: "var(--text-primary)", lineHeight: 1.25 }}>{person.name}</div>

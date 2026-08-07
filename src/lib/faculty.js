@@ -9,6 +9,7 @@ export function normalizeFaculty(rows) {
     subject: r.subject || "",
     department: r.department || "Faculty",
     photo: r.photo_url || "",
+    photoPos: r.photo_pos || "",
     active: r.active !== false,
   }));
 }

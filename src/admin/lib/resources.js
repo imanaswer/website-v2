@@ -5,7 +5,8 @@
  *
  * Field types: text · textarea · date · number · checkbox · select · image · url
  * Optional per field: required, placeholder, help, half (half-width), options
- * (for select), folder (for image uploads), showIf(form) (conditional display).
+ * (for select), folder (for image uploads), showIf(form) (conditional display),
+ * posName (image only — sibling column holding the drag-to-reframe focal point).
  */
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -35,7 +36,7 @@ export const RESOURCES = [
       { name: "subject", label: "Primary subject", type: "text", half: true, placeholder: "e.g. Physics" },
       { name: "department", label: "Department", type: "text", half: true, placeholder: "e.g. Mathematics & Sciences" },
       { name: "experience", label: "Experience", type: "text", half: true, placeholder: "e.g. 18 Years" },
-      { name: "photo_url", label: "Photo", type: "image", folder: "faculty" },
+      { name: "photo_url", label: "Photo", type: "image", folder: "faculty", posName: "photo_pos" },
       { name: "bio", label: "Biography", type: "textarea", placeholder: "About this teacher…" },
       { name: "qualification", label: "Qualifications", type: "textarea", help: "One per line — e.g. M.Sc / B.Ed / M.Ed" },
       { name: "subjects", label: "Subjects handled", type: "textarea", help: "One per line. Leave blank to use the primary subject." },
@@ -48,7 +49,7 @@ export const RESOURCES = [
       { name: "sort_order", label: "Sort order", type: "number", half: true, help: "Lower numbers show first." },
       { name: "active", label: "Active", type: "checkbox", help: "When off, this profile is hidden from the site." },
     ],
-    defaults: () => ({ name: "", designation: "", subject: "", department: "", experience: "", photo_url: "", bio: "", qualification: "", subjects: "", expertise: "", achievements: "", certifications: "", languages: "", email: "", office_hours: "", sort_order: 0, active: true }),
+    defaults: () => ({ name: "", designation: "", subject: "", department: "", experience: "", photo_url: "", photo_pos: "", bio: "", qualification: "", subjects: "", expertise: "", achievements: "", certifications: "", languages: "", email: "", office_hours: "", sort_order: 0, active: true }),
   },
   {
     key: "jobs", path: "jobs", label: "Hiring / Jobs", icon: "briefcase",
@@ -103,7 +104,7 @@ export const RESOURCES = [
       { name: "name", label: "Name", type: "text", required: true },
       { name: "position", label: "Position", type: "text", half: true, placeholder: "e.g. President" },
       { name: "years_of_service", label: "Years of service", type: "text", half: true, placeholder: "e.g. 12 Years" },
-      { name: "photo_url", label: "Photo", type: "image", folder: "management" },
+      { name: "photo_url", label: "Photo", type: "image", folder: "management", posName: "photo_pos" },
       { name: "bio", label: "Biography", type: "textarea", placeholder: "About this member…" },
       { name: "message", label: "Message from the member", type: "textarea", help: "Optional." },
       { name: "education", label: "Education", type: "textarea", help: "One per line. Optional." },
@@ -113,7 +114,7 @@ export const RESOURCES = [
       { name: "sort_order", label: "Sort order", type: "number", half: true, help: "Lower numbers show first." },
       { name: "active", label: "Active", type: "checkbox", help: "When off, this profile is hidden from the site." },
     ],
-    defaults: () => ({ name: "", position: "", years_of_service: "", photo_url: "", bio: "", message: "", education: "", responsibilities: "", achievements: "", email: "", sort_order: 0, active: true }),
+    defaults: () => ({ name: "", position: "", years_of_service: "", photo_url: "", photo_pos: "", bio: "", message: "", education: "", responsibilities: "", achievements: "", email: "", sort_order: 0, active: true }),
   },
 ];
 

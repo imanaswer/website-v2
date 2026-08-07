@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { posOrDefault } from "../../shared/photo-pos.js";
 
-export function Img({ src, alt = "", style, className, overlay }) {
+export function Img({ src, alt = "", style, className, overlay, position }) {
   const [err, setErr] = useState(false);
 
   if (err || !src) {
@@ -26,7 +27,7 @@ export function Img({ src, alt = "", style, className, overlay }) {
         src={src}
         alt={alt}
         onError={() => setErr(true)}
-        style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%", display: "block" }}
+        style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: posOrDefault(position), display: "block" }}
       />
       {overlay && <div style={{ position: "absolute", inset: 0, background: overlay }} />}
     </div>

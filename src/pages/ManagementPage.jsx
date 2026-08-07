@@ -10,7 +10,7 @@ const HERO = "/assets/photos/science-demo.jpg";
 
 export function ManagementPage({ onNavigate }) {
   const { data } = useApi("management");
-  const people = (Array.isArray(data) ? data : []).map((m) => ({ id: m.id, name: m.name, photo: m.photo_url || "", role: m.position || "" }));
+  const people = (Array.isArray(data) ? data : []).map((m) => ({ id: m.id, name: m.name, photo: m.photo_url || "", photoPos: m.photo_pos || "", role: m.position || "" }));
 
   useDocumentMeta({
     title: `School Management — ${SITE_NAME}`,

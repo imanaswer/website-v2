@@ -14,6 +14,15 @@ test("normalizeFaculty maps photo_url -> photo", () => {
   assert.equal(p[0].id, 1);
 });
 
+test("normalizeFaculty maps photo_pos -> photoPos, empty when unset", () => {
+  const p = normalizeFaculty([
+    { id: 1, name: "Bina", photo_url: "b.jpg", photo_pos: "40% 15%" },
+    { id: 2, name: "Asha", photo_url: "a.jpg" },
+  ]);
+  assert.equal(p[0].photoPos, "40% 15%");
+  assert.equal(p[1].photoPos, "");
+});
+
 test("departmentsOf is unique, first-seen order", () => {
   assert.deepEqual(departmentsOf(normalizeFaculty(rows)), ["Languages", "Sciences"]);
 });

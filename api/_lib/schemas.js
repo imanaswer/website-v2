@@ -1,4 +1,5 @@
 import { str, bool, date, int, oneOf } from "./validation.js";
+import { normalizePos } from "../../shared/photo-pos.js";
 
 /*
  * One config per content type: the table, default ordering, the public-visibility
@@ -29,6 +30,7 @@ export const faculty = {
     subject: str(b, "subject", { max: 120 }),
     department: str(b, "department", { max: 120 }),
     photo_url: str(b, "photo_url", { max: 1000 }),
+    photo_pos: normalizePos(b?.photo_pos),
     designation: str(b, "designation", { max: 200 }),
     qualification: str(b, "qualification", { max: 2000 }),
     subjects: str(b, "subjects", { max: 2000 }),
@@ -97,6 +99,7 @@ export const management = {
     name: str(b, "name", { required: true, max: 160, label: "a name" }),
     position: str(b, "position", { max: 200 }),
     photo_url: str(b, "photo_url", { max: 1000 }),
+    photo_pos: normalizePos(b?.photo_pos),
     bio: str(b, "bio", { max: 20000 }),
     message: str(b, "message", { max: 20000 }),
     years_of_service: str(b, "years_of_service", { max: 200 }),

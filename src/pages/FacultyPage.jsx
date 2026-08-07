@@ -143,7 +143,7 @@ function Department({ dept, index }) {
         <Reveal>
           <div className="faculty-grid">
             {dept.people.map((p) => (
-              <ProfileCard key={p.id ?? p.name} person={{ id: p.id, name: p.name, photo: p.photo, role: p.subject }} basePath="/faculty" />
+              <ProfileCard key={p.id ?? p.name} person={{ id: p.id, name: p.name, photo: p.photo, photoPos: p.photoPos, role: p.subject }} basePath="/faculty" />
             ))}
           </div>
         </Reveal>

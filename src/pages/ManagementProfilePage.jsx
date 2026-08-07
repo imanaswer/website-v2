@@ -53,6 +53,7 @@ export function ManagementProfilePage({ onNavigate }) {
       name={m.name}
       role={m.position}
       photo={m.photo_url}
+      photoPos={m.photo_pos}
       facts={facts}
       lead={m.bio}
       highlight={m.message}
