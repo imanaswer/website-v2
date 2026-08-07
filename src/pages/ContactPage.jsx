@@ -16,7 +16,7 @@ function Details() {
     { k: "Address", v: ["Beach Road", "Kozhikode, Kerala 673032"] },
     { k: "Phone",   v: ["0495 236 5215"] },
     { k: "Hours",   v: ["Monday – Saturday", "9:00 am – 4:00 pm"] },
-    { k: "Email",   v: ["info@srigujaratividyalaya.com", "admissions@srigujaratividyalaya.com"] },
+    { k: "Email",   v: ["info@srigujaratividhyalaya.com", "admissions@srigujaratividhyalaya.com"] },
   ];
   return (
     <section className="section">
@@ -82,8 +82,8 @@ function VisitAndMap() {
           <Reveal delay={120}>
             <div className="photo-frame" style={{ overflow: "hidden", height: "100%", minHeight: 380, position: "relative", background: "var(--surface-sunken)" }}>
               <iframe
-                title="Map to Sri Gujarati Vidyalaya, Beach Road, Kozhikode"
-                src="https://www.google.com/maps?q=Sri+Gujarati+Vidyalaya,+Beach+Road,+Kozhikode,+Kerala+673032&output=embed"
+                title="Map to Sri Gujarati Vidhyalaya, Beach Road, Kozhikode"
+                src="https://www.google.com/maps?q=Sri+Gujarati+Vidhyalaya,+Beach+Road,+Kozhikode,+Kerala+673032&output=embed"
                 loading="lazy"
                 style={{ width: "100%", height: "100%", border: 0, filter: "saturate(0.8) sepia(0.06)" }}
               />
@@ -135,7 +135,7 @@ export function ContactPage({ onNavigate }) {
     <div>
       <PageHero onNavigate={onNavigate} crumb="Contact" eyebrow="Get in Touch"
         title="Visit us on Beach Road"
-        lead="Questions about admissions, a campus visit, or careers at Sri Gujarati Vidyalaya — reach out, and we'll respond promptly."
+        lead="Questions about admissions, a campus visit, or careers at Sri Gujarati Vidhyalaya — reach out, and we'll respond promptly."
         image={IMG.campus} />
       <Details />
       <VisitAndMap />

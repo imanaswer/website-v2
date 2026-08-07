@@ -1,4 +1,4 @@
-# Setup — Sri Gujarati Vidyalaya (full-stack)
+# Setup — Sri Gujarati Vidhyalaya (full-stack)
 
 The site is a Vite React SPA with a Vercel Serverless API and a Supabase
 Postgres database. An admin panel lives at **`/admin`**. This guide gets it

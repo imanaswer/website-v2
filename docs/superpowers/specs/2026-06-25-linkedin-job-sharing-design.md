@@ -199,7 +199,7 @@ manual SQL.
 
 | Tag | Value |
 | --- | --- |
-| `og:title` | `{role} — Sri Gujarati Vidyalaya` |
+| `og:title` | `{role} — Sri Gujarati Vidhyalaya` |
 | `og:description` | see priority below |
 | `og:url` | canonical `/careers/{slug}-{id}` |
 | `og:type` | `website` |

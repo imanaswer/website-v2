@@ -36,7 +36,7 @@ function Intro() {
             </Reveal>
             <Reveal delay={90}>
               <p className="measure" style={{ fontFamily: "var(--font-sans)", fontSize: "1.18rem", lineHeight: 1.75, color: "var(--text-secondary)", marginTop: "1.8rem" }}>
-                We are building our alumni network. If you studied at Sri Gujarati Vidyalaya, we would
+                We are building our alumni network. If you studied at Sri Gujarati Vidhyalaya, we would
                 love to hear where life has taken you — and to feature your story here.
               </p>
             </Reveal>
@@ -119,7 +119,7 @@ export function AlumniPage({ onNavigate }) {
     <div>
       <PageHero onNavigate={onNavigate} crumb="Alumni" eyebrow="Alumni"
         title="Where our students go next"
-        lead="The Sri Gujarati Vidyalaya community reaches far beyond Kozhikode. We are gathering the stories of those who began their journey here."
+        lead="The Sri Gujarati Vidhyalaya community reaches far beyond Kozhikode. We are gathering the stories of those who began their journey here."
         image={HERO} />
       <Intro />
       <AlumniGrid />

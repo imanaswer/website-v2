@@ -1,4 +1,4 @@
-# Editorial-Heritage Redesign — Sri Gujarati Vidyalaya
+# Editorial-Heritage Redesign — Sri Gujarati Vidhyalaya
 
 **Date:** 2026-06-23
 **Goal:** Elevate the existing React/Vite marketing site from a competent-but-templated

@@ -41,7 +41,7 @@ export function LoginPage() {
           <img src="/assets/crest.png" alt="" style={{ height: 48, marginBottom: "0.8rem" }} />
           <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 400, fontSize: "1.8rem" }}>Admin sign-in</h1>
           <p style={{ fontFamily: "var(--font-sans)", color: "var(--text-muted)", fontSize: "0.95rem", marginTop: "0.3rem" }}>
-            Sri Gujarati Vidyalaya
+            Sri Gujarati Vidhyalaya
           </p>
         </div>
         <Notice notice={notice} onClose={() => setNotice(null)} />

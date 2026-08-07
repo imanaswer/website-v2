@@ -25,8 +25,8 @@ function Story({ onNavigate }) {
           <div>
             <Reveal>
               <p className="dropcap measure" style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.3rem,1.05rem + 1vw,1.75rem)", lineHeight: 1.5, color: "var(--text-primary)" }}>
-                Sri Gujarati Vidyalaya was established in 1869 to bring quality education to the
-                children of Kozhikode. It is managed by the Sri Gujarati Vidyalaya Association — a
+                Sri Gujarati Vidhyalaya was established in 1869 to bring quality education to the
+                children of Kozhikode. It is managed by the Sri Gujarati Vidhyalaya Association — a
                 charitable welfare society registered under the Societies Act, 1860.
               </p>
             </Reveal>
@@ -40,7 +40,7 @@ function Story({ onNavigate }) {
             </Reveal>
             <Reveal delay={140}>
               <div className="photo photo-frame" style={{ marginTop: "2.6rem" }}>
-                <Img src={IMG.campus} alt="The heritage campus of Sri Gujarati Vidyalaya" style={{ aspectRatio: "16/9" }} />
+                <Img src={IMG.campus} alt="The heritage campus of Sri Gujarati Vidhyalaya" style={{ aspectRatio: "16/9" }} />
               </div>
             </Reveal>
             <Reveal delay={180}>
@@ -122,7 +122,7 @@ function Timeline() {
 function Recognition() {
   const facts = [
     { k: "Established",  v: "1869" },
-    { k: "Management",   v: "Sri Gujarati Vidyalaya Association" },
+    { k: "Management",   v: "Sri Gujarati Vidhyalaya Association" },
     { k: "Recognition",  v: "Kerala Government" },
     { k: "Type",         v: "Unaided · English-medium · Co-educational" },
     { k: "Registration", v: "Societies Act, 1860" },
@@ -161,7 +161,7 @@ export function HeritagePage({ onNavigate }) {
     <div>
       <PageHero onNavigate={onNavigate} crumb="Heritage" eyebrow="Since 1869"
         title="A prestigious heritage, a modern education"
-        lead="For over a century and a half, Sri Gujarati Vidyalaya has shaped generations of learners in Kozhikode — rooted in humility, reaching for excellence."
+        lead="For over a century and a half, Sri Gujarati Vidhyalaya has shaped generations of learners in Kozhikode — rooted in humility, reaching for excellence."
         image={IMG.a1} />
       <Story onNavigate={onNavigate} />
       <Values />

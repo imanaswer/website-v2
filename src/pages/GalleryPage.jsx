@@ -68,7 +68,7 @@ export function GalleryPage({ onNavigate }) {
     <div>
       <PageHero onNavigate={onNavigate} crumb="Campus" eyebrow="Campus Life"
         title="Moments from our campus"
-        lead="A glimpse of everyday life at Sri Gujarati Vidyalaya — classrooms, celebrations, sport and the green campus our students call home."
+        lead="A glimpse of everyday life at Sri Gujarati Vidhyalaya — classrooms, celebrations, sport and the green campus our students call home."
         image={IMG.football} />
 
       <section className="section">

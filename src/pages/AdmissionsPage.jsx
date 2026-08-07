@@ -49,7 +49,7 @@ function EnquiryForm() {
   const [sent, setSent] = useState(false);
   const contacts = [
     { k: "Call",  v: "0495 236 5215" },
-    { k: "Email", v: "admissions@srigujaratividyalaya.com" },
+    { k: "Email", v: "admissions@srigujaratividhyalaya.com" },
     { k: "Visit", v: "Beach Road, Kozhikode" },
   ];
   return (

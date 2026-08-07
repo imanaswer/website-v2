@@ -34,7 +34,7 @@ function Why() {
           <div>
             <Reveal>
               <p className="dropcap measure" style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.3rem,1.05rem + 1vw,1.75rem)", lineHeight: 1.5, color: "var(--text-primary)" }}>
-                We are always glad to hear from good teachers. To join Sri Gujarati Vidyalaya is to
+                We are always glad to hear from good teachers. To join Sri Gujarati Vidhyalaya is to
                 step into a 150-year tradition of learning — and to help carry it forward.
               </p>
             </Reveal>

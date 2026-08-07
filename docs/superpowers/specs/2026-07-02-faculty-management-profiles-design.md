@@ -179,7 +179,7 @@ No changes to `ResourceForm`/`ResourceList` — they're already generic.
 ## SEO & Accessibility
 - **SEO:** server OG + canonical via `api/meta.js` (crawlers); client
   title/canonical via `useDocumentMeta`. Title format:
-  `Anjali Nair — Senior Mathematics Teacher — Sri Gujarati Vidyalaya`.
+  `Anjali Nair — Senior Mathematics Teacher — Sri Gujarati Vidhyalaya`.
 - **A11y:** cards are real `<Link>`s (keyboard + focus for free); `ProfileHeader`
   emits one `<h1>`, sections use `<h2>`; images carry `alt` (`Img` already lazy-
   loads); toolbar inputs get `<label>`s / `aria-label`s; sort/filter are native

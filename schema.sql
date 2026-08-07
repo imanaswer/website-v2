@@ -1,4 +1,4 @@
--- Sri Gujarati Vidyalaya CMS — database schema (Neon Postgres)
+-- Sri Gujarati Vidhyalaya CMS — database schema (Neon Postgres)
 -- Run once against your Neon database:  psql "$DATABASE_URL" -f schema.sql
 
 create table if not exists news (

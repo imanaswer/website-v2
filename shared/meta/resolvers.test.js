@@ -16,7 +16,7 @@ const job = {
 
 test("resolves job meta with canonical slug-id URL", () => {
   const meta = resolveMetadata("jobs", job, { origin: "https://x.com" });
-  assert.equal(meta.title, "Maths Teacher — Sri Gujarati Vidyalaya");
+  assert.equal(meta.title, "Maths Teacher — Sri Gujarati Vidhyalaya");
   assert.equal(meta.url, "https://x.com/careers/maths-teacher-12");
   assert.equal(meta.canonical, meta.url);
   assert.equal(meta.robots, "index,follow");
@@ -59,7 +59,7 @@ test("faculty resolver builds titled OG + canonical", () => {
     { id: 7, name: "Anjali Nair", designation: "Senior Mathematics Teacher", bio: "Loves calculus.", photo_url: "/p.jpg" },
     { origin: "https://x.test" }
   );
-  assert.equal(meta.title, "Anjali Nair — Senior Mathematics Teacher — Sri Gujarati Vidyalaya");
+  assert.equal(meta.title, "Anjali Nair — Senior Mathematics Teacher — Sri Gujarati Vidhyalaya");
   assert.equal(meta.canonical, "https://x.test/faculty/anjali-nair-7");
 });
 

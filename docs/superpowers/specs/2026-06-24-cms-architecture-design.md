@@ -1,4 +1,4 @@
-# Full-stack CMS — Sri Gujarati Vidyalaya
+# Full-stack CMS — Sri Gujarati Vidhyalaya
 
 **Date:** 2026-06-24
 **Goal:** Turn the static editorial site into a full-stack app on Vercel with a

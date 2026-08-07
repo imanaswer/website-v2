@@ -219,10 +219,10 @@ Expected: FAIL — cannot find module `./site.js`.
 // Production origin, used for static fallbacks (index.html) and when a request
 // origin is unavailable. Change this single constant if the deploy domain moves.
 export const SITE_ORIGIN = "https://www.srigujaratividhyalaya.com";
-export const SITE_NAME = "Sri Gujarati Vidyalaya";
+export const SITE_NAME = "Sri Gujarati Vidhyalaya";
 
 export const ORGANIZATION = {
-  name: "Sri Gujarati Vidyalaya Higher Secondary School",
+  name: "Sri Gujarati Vidhyalaya Higher Secondary School",
   logoPath: "/assets/logo-lockup.png",
   address: { locality: "Kozhikode", region: "Kerala", country: "IN" },
 };
@@ -232,7 +232,7 @@ export const ORGANIZATION = {
 export const DEFAULT_OG_IMAGE = { path: "/assets/careers-og.jpg", width: 1200, height: 627 };
 
 export const CAREERS_DESCRIPTION =
-  "Join the faculty of Sri Gujarati Vidyalaya — a 150-year-old English-medium, Government-recognised school in the heart of Kozhikode.";
+  "Join the faculty of Sri Gujarati Vidhyalaya — a 150-year-old English-medium, Government-recognised school in the heart of Kozhikode.";
 
 /* Build an absolute URL from an origin + a root-relative path. */
 export function absoluteUrl(origin, path) {
@@ -574,7 +574,7 @@ const job = {
 
 test("resolves job meta with canonical slug-id URL", () => {
   const meta = resolveMetadata("jobs", job, { origin: "https://x.com" });
-  assert.equal(meta.title, "Maths Teacher — Sri Gujarati Vidyalaya");
+  assert.equal(meta.title, "Maths Teacher — Sri Gujarati Vidhyalaya");
   assert.equal(meta.url, "https://x.com/careers/maths-teacher-12");
   assert.equal(meta.canonical, meta.url);
   assert.equal(meta.robots, "index,follow");
@@ -929,15 +929,15 @@ In `index.html`, immediately after the existing
 ```html
     <!-- Generic social fallbacks; per-entity pages override these via api/meta -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sri Gujarati Vidyalaya" />
-    <meta property="og:title" content="Sri Gujarati Vidyalaya — Heritage School, Kozhikode" />
+    <meta property="og:site_name" content="Sri Gujarati Vidhyalaya" />
+    <meta property="og:title" content="Sri Gujarati Vidhyalaya — Heritage School, Kozhikode" />
     <meta property="og:description" content="A Kerala Government recognised, English-medium, co-educational institution established in 1869, Kozhikode." />
     <meta property="og:url" content="https://www.srigujaratividhyalaya.com/" />
     <meta property="og:image" content="https://www.srigujaratividhyalaya.com/assets/careers-og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="627" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sri Gujarati Vidyalaya — Heritage School, Kozhikode" />
+    <meta name="twitter:title" content="Sri Gujarati Vidhyalaya — Heritage School, Kozhikode" />
     <meta name="twitter:description" content="A Kerala Government recognised, English-medium, co-educational institution established in 1869, Kozhikode." />
     <meta name="twitter:image" content="https://www.srigujaratividhyalaya.com/assets/careers-og.jpg" />
 ```
@@ -1544,7 +1544,7 @@ Expected: build completes with no errors.
 Run: `npm run dev`, open `http://localhost:5173/careers`, click an opening.
 Expected: navigates to `/careers/<slug>-<id>`, the detail page renders the role,
 description, and a working "Copy link" + LinkedIn button; the browser tab title
-becomes "<role> — Sri Gujarati Vidyalaya".
+becomes "<role> — Sri Gujarati Vidhyalaya".
 
 - [ ] **Step 6: Commit**
 

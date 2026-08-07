@@ -15,7 +15,7 @@
 - **Do not redesign.** Reuse existing CSS tokens/classes (`--font-serif`, `.section`, `.container`, `.faculty-grid`, `.photo`, `.label`, `Label`, etc.). No new visual language.
 - **No fabricated content.** Rich profile fields render only when populated. Real faculty roster comes from `scripts/seed.mjs`; management is CMS-entered.
 - **Slugs are derived, never stored:** `` `${slugify(name)}-${id}` ``. Detail lookup is by trailing id via `parseTrailingId`.
-- **Site name string:** `Sri Gujarati Vidyalaya` (import `SITE_NAME`).
+- **Site name string:** `Sri Gujarati Vidhyalaya` (import `SITE_NAME`).
 - Tests use Node `--test` on pure ES-module helpers only (matching existing `*.test.js`). No React test harness exists; pages are verified by `npm run build` + manual check.
 
 ---
@@ -416,7 +416,7 @@ test("faculty resolver builds titled OG + canonical", () => {
     { id: 7, name: "Anjali Nair", designation: "Senior Mathematics Teacher", bio: "Loves calculus.", photo_url: "/p.jpg" },
     { origin: "https://x.test" }
   );
-  assert.equal(meta.title, "Anjali Nair — Senior Mathematics Teacher — Sri Gujarati Vidyalaya");
+  assert.equal(meta.title, "Anjali Nair — Senior Mathematics Teacher — Sri Gujarati Vidhyalaya");
   assert.equal(meta.canonical, "https://x.test/faculty/anjali-nair-7");
 });
 

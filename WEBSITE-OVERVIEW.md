@@ -1,4 +1,4 @@
-# Sri Gujarati Vidyalaya — Website Overview
+# Sri Gujarati Vidhyalaya — Website Overview
 
 *A summary of the new school website, prepared for the Principal's review.*
 *Established 1869 · Beach Road, Kozhikode*

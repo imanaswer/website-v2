@@ -1,6 +1,6 @@
 <div align="center">
 
-# Sri Gujarati Vidyalaya — Higher Secondary School
+# Sri Gujarati Vidhyalaya — Higher Secondary School
 
 **A heritage school website (est. 1869, Beach Road, Kozhikode) with a built-in admin CMS.**
 
@@ -12,7 +12,7 @@ React + Vite · Vercel Serverless Functions · Supabase (Postgres + Storage)
 
 ## Overview
 
-A premium, editorial-style website for Sri Gujarati Vidyalaya, paired with a
+A premium, editorial-style website for Sri Gujarati Vidhyalaya, paired with a
 secure **admin panel** so school staff can manage content themselves — no
 developer or code changes needed. Every error is shown in plain language so a
 non-technical admin always knows what happened and what to do.

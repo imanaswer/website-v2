@@ -13,7 +13,7 @@ The hero shows a poster image for ~4-5s before the video starts — that's the
       `public/hero.mp4` is only **640×360 (360p)**, so it's blurry when stretched
       across the full-width hero. Re-encoding can't fix it — needs a genuine HD
       source. Also: the current clip is generic North-American campus stock, not
-      the actual school — swap in real Sri Gujarati Vidyalaya footage. Keep the
+      the actual school — swap in real Sri Gujarati Vidhyalaya footage. Keep the
       1080p export reasonably compressed so it still starts within ~1-2s.
 - [ ] **Fade the video in** when it actually starts playing (`onPlaying`
       handler in `HomePage.jsx`) to smooth the transition.

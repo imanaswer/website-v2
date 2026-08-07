@@ -78,7 +78,7 @@ function Hero({ onNavigate }) {
         </Reveal>
         <Reveal delay={170}>
           <p className="measure-narrow" style={{ color: "var(--cream-100)", fontFamily: "var(--font-serif)", fontSize: "var(--text-lead)", marginTop: "1.6rem", lineHeight: 1.6, opacity: 0.94 }}>
-            For over a hundred and fifty years, Sri Gujarati Vidyalaya has educated the children of
+            For over a hundred and fifty years, Sri Gujarati Vidhyalaya has educated the children of
             Kozhikode — a Kerala Government-recognised, English-medium school devoted to the total
             development of every child.
           </p>
@@ -141,7 +141,7 @@ function Intro({ onNavigate }) {
             </Reveal>
             <Reveal delay={90}>
               <p className="measure" style={{ fontFamily: "var(--font-sans)", fontSize: "1.2rem", lineHeight: 1.75, color: "var(--text-secondary)", marginTop: "1.8rem" }}>
-                Founded in 1869 and managed by the Sri Gujarati Vidyalaya Association, ours is a
+                Founded in 1869 and managed by the Sri Gujarati Vidhyalaya Association, ours is a
                 Kerala Government-recognised, unaided, English-medium and co-educational school. For
                 generation after generation of Kozhikode families, it has been a place where rigour
                 and warmth sit side by side.
@@ -258,7 +258,7 @@ function Campus({ onNavigate }) {
         <div className="ed-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-16)", alignItems: "center" }}>
           <Reveal>
             <div className="photo photo-frame" style={{ borderRadius: "2px" }}>
-              <Img src={IMG.walking} alt="Students and teachers on the Sri Gujarati Vidyalaya campus" style={{ aspectRatio: "5/4" }} />
+              <Img src={IMG.walking} alt="Students and teachers on the Sri Gujarati Vidhyalaya campus" style={{ aspectRatio: "5/4" }} />
             </div>
           </Reveal>
           <Reveal delay={100}>

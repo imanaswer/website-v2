@@ -3,10 +3,10 @@
 // Production origin, used for static fallbacks (index.html) and when a request
 // origin is unavailable. Change this single constant if the deploy domain moves.
 export const SITE_ORIGIN = "https://www.srigujaratividhyalaya.com";
-export const SITE_NAME = "Sri Gujarati Vidyalaya";
+export const SITE_NAME = "Sri Gujarati Vidhyalaya";
 
 export const ORGANIZATION = {
-  name: "Sri Gujarati Vidyalaya Higher Secondary School",
+  name: "Sri Gujarati Vidhyalaya Higher Secondary School",
   logoPath: "/assets/logo-lockup.png",
   address: { locality: "Kozhikode", region: "Kerala", country: "IN" },
 };
@@ -16,7 +16,7 @@ export const ORGANIZATION = {
 export const DEFAULT_OG_IMAGE = { path: "/assets/careers-og.jpg", width: 1200, height: 627 };
 
 export const CAREERS_DESCRIPTION =
-  "Join the faculty of Sri Gujarati Vidyalaya — a 150-year-old English-medium, Government-recognised school in the heart of Kozhikode.";
+  "Join the faculty of Sri Gujarati Vidhyalaya — a 150-year-old English-medium, Government-recognised school in the heart of Kozhikode.";
 
 /* Build an absolute URL from an origin + a root-relative path. */
 export function absoluteUrl(origin, path) {
