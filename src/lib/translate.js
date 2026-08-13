@@ -21,6 +21,22 @@ export const INCLUDED_LANGS = LANGS.filter((l) => l.code !== "en")
 
 const COOKIE = "googtrans";
 
+// Every domain scope the cookie could live on: host-only, the host, its
+// dot-form, and each parent domain (www.a.com -> a.com). Google's own widget
+// writes googtrans on the registrable parent, so clearing must cover it too —
+// otherwise switching back to English leaves a stale parent-domain cookie and
+// the page keeps re-translating. (see setLang)
+function cookieDomains() {
+  const host = window.location.hostname;
+  const domains = [undefined]; // host-only cookie (no domain attribute)
+  const parts = host.split(".");
+  for (let i = 0; i < parts.length - 1; i++) {
+    const d = parts.slice(i).join(".");
+    domains.push(d, "." + d);
+  }
+  return domains;
+}
+
 function writeCookie(value, domain) {
   let str = `${COOKIE}=${value};path=/`;
   if (domain) str += `;domain=${domain}`;
@@ -46,18 +62,12 @@ export function getCurrentLang() {
 // The cookie is written on the bare host, the host, and the dot-domain so it
 // sticks regardless of how the site is served (localhost, apex, or www).
 export function setLang(code) {
-  const host = window.location.hostname;
-  const dotDomain = "." + host;
-
+  const domains = cookieDomains();
   if (code === "en") {
-    clearCookie();
-    clearCookie(host);
-    clearCookie(dotDomain);
+    domains.forEach(clearCookie);
   } else {
     const value = "/en/" + code;
-    writeCookie(value);
-    writeCookie(value, host);
-    writeCookie(value, dotDomain);
+    domains.forEach((d) => writeCookie(value, d));
   }
   window.location.reload();
 }
