@@ -8,9 +8,22 @@ import { SITE_NAME } from "../../shared/meta/index.js";
 
 const HERO = "/assets/photos/science-demo.jpg";
 
+// Leadership hierarchy: lower rank shows first. Within a rank, the API's
+// sort_order (already applied) is preserved as a stable tiebreaker.
+function positionRank(position) {
+  const p = (position || "").toLowerCase();
+  if (p.includes("president")) return 0;
+  if (p.includes("secretary")) return 1;
+  if (p.includes("treasurer")) return 2;
+  if (p.includes("commit")) return 3;   // committee / commitee (common typo)
+  return 4;
+}
+
 export function ManagementPage({ onNavigate }) {
   const { data } = useApi("management");
-  const people = (Array.isArray(data) ? data : []).map((m) => ({ id: m.id, name: m.name, photo: m.photo_url || "", photoPos: m.photo_pos || "", role: m.position || "" }));
+  const people = (Array.isArray(data) ? data : [])
+    .map((m) => ({ id: m.id, name: m.name, photo: m.photo_url || "", photoPos: m.photo_pos || "", role: m.position || "" }))
+    .sort((a, b) => positionRank(a.role) - positionRank(b.role));
 
   useDocumentMeta({
     title: `School Management — ${SITE_NAME}`,
