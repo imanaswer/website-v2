@@ -22,7 +22,7 @@ function positionRank(position) {
 export function ManagementPage({ onNavigate }) {
   const { data } = useApi("management");
   const people = (Array.isArray(data) ? data : [])
-    .map((m) => ({ id: m.id, name: m.name, photo: m.photo_url || "", photoPos: m.photo_pos || "", role: m.position || "" }))
+    .map((m) => ({ id: m.id, name: (m.name || "").toUpperCase(), photo: m.photo_url || "", photoPos: m.photo_pos || "", role: m.position || "" }))
     .sort((a, b) => positionRank(a.role) - positionRank(b.role));
 
   useDocumentMeta({

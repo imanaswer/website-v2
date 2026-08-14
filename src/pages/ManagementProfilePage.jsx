@@ -50,7 +50,7 @@ export function ManagementProfilePage({ onNavigate }) {
   return (
     <ProfileLayout
       crumb="School Management"
-      name={m.name}
+      name={(m.name || "").toUpperCase()}
       role={m.position}
       photo={m.photo_url}
       photoPos={m.photo_pos}
