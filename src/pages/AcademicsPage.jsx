@@ -37,7 +37,7 @@ function Approach() {
 
 function Streams() {
   const streams = [
-    { n: "Science",  d: "For aspiring doctors, engineers and researchers — a foundation in the sciences and mathematics.", subjects: ["Physics", "Chemistry", "Biology", "Mathematics"] },
+    { n: "Science",  d: "For aspiring doctors, engineers and researchers — a foundation in the sciences and mathematics.", subjects: ["Physics", "Chemistry", "Computer Science", "Mathematics"] },
     { n: "Commerce", d: "For future leaders in business, finance and enterprise — the language of commerce and the economy.", subjects: ["Accountancy", "Business Studies", "Economics"] },
   ];
   return (
