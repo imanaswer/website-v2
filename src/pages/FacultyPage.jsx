@@ -4,12 +4,11 @@ import { Reveal } from "../components/Reveal";
 import { PageHero } from "../components/PageHero";
 import { TextLink, Label } from "../components/Ed";
 import { useApi } from "../lib/useApi";
-import { normalizeFaculty, departmentsOf, filterSortGroup } from "../lib/faculty";
+import { normalizeFaculty, departmentsOf, filterSortGroup, isPrincipal, principalOf } from "../lib/faculty";
 import { ProfileCard } from "../components/ProfileCard";
 
 const BASE = "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/07/";
 const HERO = "/assets/photos/classroom.jpg";
-const PRINCIPAL = "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/05/vimala-jayaraj.jpg";
 
 /* Real faculty — names, subjects and photos published on the school's site. */
 const DEPARTMENTS = [
@@ -103,7 +102,7 @@ function Toolbar({ query, setQuery, department, setDepartment, sort, setSort, de
   );
 }
 
-function PrincipalFeature() {
+function PrincipalFeature({ principal, loading }) {
   return (
     <section className="section">
       <div className="container container--narrow">
@@ -111,12 +110,12 @@ function PrincipalFeature() {
           <div className="ed-2col principal-feature" style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-12)", alignItems: "center" }}>
             <div className="principal-photo-wrapper">
               <div className="photo photo-frame">
-                <Img src={PRINCIPAL} alt="Vimala Jayaraj, Principal" style={{ aspectRatio: "4/5" }} />
+                <Img src={loading ? "" : principal.photo} position={principal.photoPos} alt={`${principal.name}, Principal`} style={{ aspectRatio: "4/5" }} />
               </div>
             </div>
             <div className="principal-text-wrapper">
               <Label>Leadership</Label>
-              <h2 style={{ fontSize: "clamp(1.8rem,1.3rem + 1.8vw,2.8rem)", fontWeight: 400, margin: "1rem 0 0.4rem" }}>Vimala Jayaraj</h2>
+              <h2 style={{ fontSize: "clamp(1.8rem,1.3rem + 1.8vw,2.8rem)", fontWeight: 400, margin: "1rem 0 0.4rem" }}>{principal.name}</h2>
               <div className="label" style={{ color: "var(--gold-700)" }}>Principal</div>
               <p style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.25rem,1.05rem + 0.9vw,1.7rem)", lineHeight: 1.5, color: "var(--text-secondary)", marginTop: "1.4rem", maxWidth: "44ch" }}>
                 A faculty that knows every child as an individual — teaching with the patience and
@@ -172,13 +171,14 @@ function FacultyCTA({ onNavigate }) {
 }
 
 export function FacultyPage({ onNavigate }) {
-  const { data } = useApi("faculty");
+  const { data, loading } = useApi("faculty");
+  const principal = principalOf(data);
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState("");
   const [sort, setSort] = useState("default");
 
   const people = useMemo(
-    () => normalizeFaculty(Array.isArray(data) && data.length ? data : fallbackRows()),
+    () => normalizeFaculty(Array.isArray(data) && data.length ? data.filter((r) => !isPrincipal(r)) : fallbackRows()),
     [data]
   );
   const departments = useMemo(() => departmentsOf(people), [people]);
@@ -188,9 +188,9 @@ export function FacultyPage({ onNavigate }) {
     <div>
       <PageHero onNavigate={onNavigate} crumb="Faculty" eyebrow="Our Faculty"
         title="The teachers behind every child"
-        lead="A dedicated faculty across languages, the sciences, commerce, computing and the arts — guided by our Principal, Vimala Jayaraj."
+        lead={`A dedicated faculty across languages, the sciences, commerce, computing and the arts — guided by our Principal, ${principal.name}.`}
         image={HERO} />
-      <PrincipalFeature />
+      <PrincipalFeature principal={principal} loading={loading} />
       <section className="section" style={{ paddingBottom: 0 }}>
         <div className="container container--wide">
           <Toolbar query={query} setQuery={setQuery} department={department} setDepartment={setDepartment}

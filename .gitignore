@@ -10,3 +10,4 @@ dist
 !.env.example
 photos-originals/
 .vercel
+graphify-out/

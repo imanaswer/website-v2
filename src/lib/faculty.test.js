@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeFaculty, departmentsOf, filterSortGroup } from "./faculty.js";
+import { normalizeFaculty, departmentsOf, filterSortGroup, isPrincipal, principalOf } from "./faculty.js";
 
 const rows = [
   { id: 1, name: "Bina", subject: "Hindi", department: "Languages", photo_url: "b.jpg", active: true },
@@ -61,4 +61,19 @@ test("name sort reorders within groups but keeps department order stable", () =>
   const groups = filterSortGroup(people, { query: "", department: "", sort: "name-asc" });
   assert.deepEqual(groups.map((g) => g.name), ["Languages", "Sciences"]); // group order unchanged
   assert.deepEqual(groups[0].people.map((p) => p.name), ["Ann", "Zed"]);  // sorted within group
+});
+
+test("principalOf picks the row designated Principal, not Vice Principal", () => {
+  const p = principalOf([
+    { name: "V", designation: "Vice Principal", photo_url: "v.jpg" },
+    { name: "P", designation: " principal ", photo_url: "p.jpg", photo_pos: "50% 10%" },
+  ]);
+  assert.deepEqual(p, { name: "P", photo: "p.jpg", photoPos: "50% 10%" });
+  assert.equal(isPrincipal({ designation: "Vice Principal" }), false);
+});
+
+test("principalOf falls back when no Principal entry exists", () => {
+  const p = principalOf(null);
+  assert.equal(p.name, "Vimala Jayaraj");
+  assert.ok(p.photo);
 });

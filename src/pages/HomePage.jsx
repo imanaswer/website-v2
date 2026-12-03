@@ -3,6 +3,7 @@ import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { Button } from "../components/Button";
 import { useApi } from "../lib/useApi";
+import { principalOf } from "../lib/faculty";
 
 /* Map an API news row to the shape the News section renders. */
 function mapNews(row) {
@@ -20,7 +21,6 @@ function mapNews(row) {
 const IMG = {
   campus:    "/assets/photos/campus-entrance.jpg",
   walking:   "/assets/photos/campus-grounds.jpg",
-  principal: "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/05/vimala-jayaraj.jpg",
   news_plusone: "https://www.srigujaratividhyalaya.com/wp-content/uploads/2024/06/plusone.jpeg",
   news_mla:  "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/07/1-31.jpg",
   news_yoga: "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/07/4-13.jpg",
@@ -292,6 +292,8 @@ function Campus({ onNavigate }) {
 
 /* ─────────────────────  Principal's note (signed letter)  ───────────────────── */
 function Principal({ onNavigate }) {
+  const { data, loading } = useApi("faculty");
+  const principal = principalOf(data);
   return (
     <section className="section">
       <div className="container container--narrow">
@@ -299,7 +301,7 @@ function Principal({ onNavigate }) {
           <div className="ed-2col" style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-12)", alignItems: "start" }}>
             <div className="principal-photo-wrapper">
               <div className="photo photo-frame">
-                <Img src={IMG.principal} alt="Vimala Jayaraj, Principal" style={{ aspectRatio: "4/5" }} />
+                <Img src={loading ? "" : principal.photo} position={principal.photoPos} alt={`${principal.name}, Principal`} style={{ aspectRatio: "4/5" }} />
               </div>
             </div>
             <div>
@@ -311,7 +313,7 @@ function Principal({ onNavigate }) {
               </p>
               <div style={{ marginTop: "2rem", display: "flex", alignItems: "center", gap: "1.2rem", flexWrap: "wrap" }}>
                 <div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", color: "var(--maroon-800)" }}>Vimala Jayaraj</div>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", color: "var(--maroon-800)" }}>{principal.name}</div>
                   <div className="label" style={{ marginTop: "0.2rem" }}>Principal</div>
                 </div>
                 <span aria-hidden style={{ width: 1, height: 34, background: "var(--border-strong)" }} />

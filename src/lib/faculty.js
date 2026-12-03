@@ -40,3 +40,18 @@ export function filterSortGroup(people, { query = "", department = "", sort = "d
             : null;
   return order.map((name) => ({ name, people: cmp ? [...map.get(name)].sort(cmp) : map.get(name) }));
 }
+
+/* The Principal is the faculty entry whose designation is exactly "Principal".
+ * Their name + photo drive the Principal sections on Home, Academics and Faculty,
+ * so the school can change them from the admin. Falls back to the published
+ * details until such an entry exists. */
+export const isPrincipal = (r) => /^principal$/i.test(String(r?.designation || "").trim());
+
+export function principalOf(rows) {
+  const r = (Array.isArray(rows) ? rows : []).find(isPrincipal);
+  return {
+    name: r?.name || "Vimala Jayaraj",
+    photo: r?.photo_url || "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/05/vimala-jayaraj.jpg",
+    photoPos: r?.photo_pos || "",
+  };
+}

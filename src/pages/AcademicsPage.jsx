@@ -3,9 +3,10 @@ import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { PageHero } from "../components/PageHero";
 import { TextLink, Label } from "../components/Ed";
+import { useApi } from "../lib/useApi";
+import { principalOf } from "../lib/faculty";
 
 const IMG = {
-  principal: "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/05/vimala-jayaraj.jpg",
   program:   "/assets/photos/smartboard.jpg",
 };
 
@@ -106,6 +107,8 @@ function Beyond() {
 }
 
 function FacultyNote({ onNavigate }) {
+  const { data, loading } = useApi("faculty");
+  const principal = principalOf(data);
   return (
     <section className="section" style={{ background: "var(--surface-raised)" }}>
       <div className="container container--narrow">
@@ -113,13 +116,13 @@ function FacultyNote({ onNavigate }) {
           <div className="ed-2col" style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "var(--space-12)", alignItems: "center" }}>
             <div className="principal-photo-wrapper">
               <div className="photo photo-frame">
-                <Img src={IMG.principal} alt="Vimala Jayaraj, Principal" style={{ aspectRatio: "4/5" }} />
+                <Img src={loading ? "" : principal.photo} position={principal.photoPos} alt={`${principal.name}, Principal`} style={{ aspectRatio: "4/5" }} />
               </div>
             </div>
             <div>
               <Label>Our Teachers</Label>
               <p style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.35rem,1.05rem + 1.3vw,1.95rem)", lineHeight: 1.5, fontWeight: 400, color: "var(--text-primary)", marginTop: "1.2rem" }}>
-                Led by our Principal, Vimala Jayaraj, ours is a faculty that knows every child as an
+                Led by our Principal, {principal.name}, ours is a faculty that knows every child as an
                 individual — and teaches with the patience and care that a 150-year-old institution
                 expects.
               </p>

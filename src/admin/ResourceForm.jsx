@@ -37,6 +37,10 @@ export function ResourceForm({ resource }) {
   const [saving, setSaving] = useState(false);
   const [uploadingField, setUploadingField] = useState(null);
   const [notice, setNotice] = useState(null);
+  // Several photos picked at once (fields with `multiple`): held here until Save,
+  // which creates one entry per photo sharing the rest of the form.
+  const [queued, setQueued] = useState(null); // { field, files }
+  const [progress, setProgress] = useState("");
 
   useEffect(() => {
     if (isNew) { setForm(resource.defaults()); setLoading(false); return; }
@@ -50,16 +54,20 @@ export function ResourceForm({ resource }) {
 
   const set = (name, value) => setForm((f) => ({ ...f, [name]: value }));
 
-  async function onUpload(field, file) {
-    if (!file) return;
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
-      setNotice({ type: "error", message: "That file isn't a supported image. Please choose a JPG, PNG or WebP.", code: "bad_file_type" });
+  async function onUpload(field, files) {
+    if (!files.length) return;
+    if (files.some((f) => !/^image\/(jpeg|png|webp)$/.test(f.type))) {
+      setNotice({ type: "error", message: "That file isn't a supported image. Please choose JPG, PNG or WebP photos.", code: "bad_file_type" });
       return;
     }
-    if (file.size > 3 * 1024 * 1024) {
-      setNotice({ type: "error", message: "That photo is too large — please use one under 3 MB.", code: "file_too_large" });
+    if (files.length > 1) {
+      set(field.name, "");
+      setQueued({ field, files });
+      setNotice(null);
       return;
     }
+    const file = files[0];
+    setQueued(null);
     setUploadingField(field.name);
     setNotice(null);
     try {
@@ -82,6 +90,26 @@ export function ResourceForm({ resource }) {
       return;
     }
     setSaving(true);
+    if (queued) {
+      const { field, files } = queued;
+      let done = 0;
+      try {
+        for (const file of files) {
+          setProgress(`Adding photo ${done + 1} of ${files.length}…`);
+          const { url } = await uploadFile(file, field.folder || resource.path);
+          await api(`/${resource.path}`, { method: "POST", body: { ...form, [field.name]: url } });
+          done++;
+        }
+        navigate(base);
+      } catch (err) {
+        // Keep only the photos not yet added, so pressing Save again doesn't duplicate.
+        setQueued({ field, files: files.slice(done) });
+        setNotice({ type: "error", message: `${done} of ${files.length} photos were added. ${err.message}`, code: err.code, detail: err.detail });
+        setProgress("");
+        setSaving(false);
+      }
+      return;
+    }
     try {
       if (isNew) await api(`/${resource.path}`, { method: "POST", body: form });
       else await api(`/${resource.path}/${id}`, { method: "PUT", body: form });
@@ -118,13 +146,15 @@ export function ResourceForm({ resource }) {
               pos={field.posName ? form[field.posName] : undefined}
               onPosChange={field.posName ? (v) => set(field.posName, v) : undefined}
               uploading={uploadingField === field.name}
-              onUpload={(file) => onUpload(field, file)}
+              onUpload={(files) => onUpload(field, files)}
+              multiple={isNew && !!field.multiple}
+              queuedCount={queued?.field.name === field.name ? queued.files.length : 0}
             />
           </div>
         ))}
         <div className="full" style={{ display: "flex", gap: "0.8rem", marginTop: "0.5rem" }}>
           <Button type="submit" size="lg" disabled={saving || !!uploadingField} iconRight={<Icon name="check" size={18} />}>
-            {saving ? "Saving…" : "Save"}
+            {saving ? progress || "Saving…" : queued ? `Save ${queued.files.length} photos` : "Save"}
           </Button>
           <Button type="button" variant="secondary" size="lg" onClick={() => navigate(base)}>Cancel</Button>
         </div>
@@ -133,7 +163,7 @@ export function ResourceForm({ resource }) {
   );
 }
 
-function Field({ field, value, onChange, pos, onPosChange, uploading, onUpload }) {
+function Field({ field, value, onChange, pos, onPosChange, uploading, onUpload, multiple, queuedCount }) {
   if (field.type === "textarea") {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
@@ -164,7 +194,7 @@ function Field({ field, value, onChange, pos, onPosChange, uploading, onUpload }
   }
 
   if (field.type === "image") {
-    return <ImageField field={field} value={value} onChange={onChange} pos={pos} onPosChange={onPosChange} uploading={uploading} onUpload={onUpload} />;
+    return <ImageField field={field} value={value} onChange={onChange} pos={pos} onPosChange={onPosChange} uploading={uploading} onUpload={onUpload} multiple={multiple} queuedCount={queuedCount} />;
   }
 
   const type = field.type === "number" ? "number" : field.type === "url" ? "url" : field.type === "date" ? "date" : "text";
@@ -213,7 +243,7 @@ function FocalPicker({ src, pos, onChange }) {
   );
 }
 
-function ImageField({ field, value, onChange, pos, onPosChange, uploading, onUpload }) {
+function ImageField({ field, value, onChange, pos, onPosChange, uploading, onUpload, multiple, queuedCount }) {
   const canReframe = !!onPosChange && !!value;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
@@ -232,9 +262,9 @@ function ImageField({ field, value, onChange, pos, onPosChange, uploading, onUpl
         )}
         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
           <label style={{ display: "inline-flex" }}>
-            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; onUpload(f); }} style={{ display: "none" }} />
+            <input type="file" accept="image/jpeg,image/png,image/webp" multiple={multiple} onChange={(e) => { const files = [...(e.target.files || [])]; e.target.value = ""; onUpload(files); }} style={{ display: "none" }} />
             <span className="link-line" style={{ cursor: uploading ? "default" : "pointer" }}>
-              <Icon name="upload-simple" size={15} /> {uploading ? "Uploading…" : value ? "Replace photo" : "Upload a photo"}
+              <Icon name="upload-simple" size={15} /> {uploading ? "Uploading…" : value ? "Replace photo" : queuedCount ? "Choose different photos" : multiple ? "Upload photos" : "Upload a photo"}
             </span>
           </label>
           {value && (
@@ -247,7 +277,15 @@ function ImageField({ field, value, onChange, pos, onPosChange, uploading, onUpl
               Reset framing
             </button>
           )}
-          <span style={hintStyle}>JPG, PNG or WebP · up to 3 MB</span>
+          {queuedCount > 0 && (
+            <span style={{ ...hintStyle, color: "var(--text-primary)", fontWeight: 600 }}>
+              {queuedCount} photos selected — press Save to add them all with this title and category.
+            </span>
+          )}
+          <span style={hintStyle}>JPG, PNG or WebP · large photos are resized automatically</span>
+          {multiple && !queuedCount && (
+            <span style={hintStyle}>You can select several photos at once — each becomes its own entry.</span>
+          )}
           {canReframe && (
             <span style={hintStyle}>Drag on the photo to choose what stays in view. The same point is used on the listing and profile pages.</span>
           )}

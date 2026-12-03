@@ -6,7 +6,9 @@
  * Field types: text · textarea · date · number · checkbox · select · image · url
  * Optional per field: required, placeholder, help, half (half-width), options
  * (for select), folder (for image uploads), showIf(form) (conditional display),
- * posName (image only — sibling column holding the drag-to-reframe focal point).
+ * posName (image only — sibling column holding the drag-to-reframe focal point),
+ * multiple (image only — when adding, several photos may be picked at once; one
+ * entry is created per photo, sharing the other fields).
  */
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -32,7 +34,7 @@ export const RESOURCES = [
     subtitle: (r) => [r.subject, r.department].filter(Boolean).join(" · "),
     fields: [
       { name: "name", label: "Name", type: "text", required: true },
-      { name: "designation", label: "Designation", type: "text", half: true, placeholder: "e.g. Senior Mathematics Teacher" },
+      { name: "designation", label: "Designation", type: "text", half: true, placeholder: "e.g. Senior Mathematics Teacher", help: 'Type exactly "Principal" for the Principal — their name and photo are then used on the Home, Academics and Faculty pages.' },
       { name: "subject", label: "Primary subject", type: "text", half: true, placeholder: "e.g. Physics" },
       { name: "department", label: "Department", type: "text", half: true, placeholder: "e.g. Mathematics & Sciences" },
       { name: "experience", label: "Experience", type: "text", half: true, placeholder: "e.g. 18 Years" },
@@ -90,7 +92,7 @@ export const RESOURCES = [
       { name: "title", label: "Title", type: "text", placeholder: "e.g. Annual Day 2025" },
       { name: "category", label: "Category", type: "text", half: true, placeholder: "e.g. Celebrations" },
       { name: "kind", label: "Type", type: "select", half: true, options: [{ value: "photo", label: "Photo" }, { value: "video", label: "Video" }] },
-      { name: "image_url", label: "Photo", type: "image", folder: "gallery", showIf: (f) => f.kind !== "video" },
+      { name: "image_url", label: "Photo", type: "image", folder: "gallery", multiple: true, showIf: (f) => f.kind !== "video" },
       { name: "video_url", label: "Video link (YouTube / Vimeo)", type: "url", placeholder: "https://youtube.com/watch?v=…", help: "Paste a YouTube or Vimeo link.", showIf: (f) => f.kind === "video" },
       { name: "sort_order", label: "Sort order", type: "number", half: true },
     ],
