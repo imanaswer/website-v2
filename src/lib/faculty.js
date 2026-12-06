@@ -51,7 +51,7 @@ export function principalOf(rows) {
   const r = (Array.isArray(rows) ? rows : []).find(isPrincipal);
   return {
     name: r?.name || "Vimala Jayaraj",
-    photo: r?.photo_url || "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/05/vimala-jayaraj.jpg",
+    photo: r?.photo_url || "/assets/photos/principal.jpg",
     photoPos: r?.photo_pos || "",
   };
 }

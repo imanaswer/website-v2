@@ -8,7 +8,7 @@ import { normalizeFaculty, departmentsOf, filterSortGroup, isPrincipal, principa
 import { ProfileCard } from "../components/ProfileCard";
 
 const BASE = "https://www.srigujaratividhyalaya.com/wp-content/uploads/2023/07/";
-const HERO = "/assets/photos/classroom.jpg";
+const HERO = "/assets/photos/faculty-group.jpg";
 
 /* Real faculty — names, subjects and photos published on the school's site. */
 const DEPARTMENTS = [
