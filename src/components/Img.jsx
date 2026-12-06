@@ -26,6 +26,8 @@ export function Img({ src, alt = "", style, className, overlay, position }) {
       <img
         src={src}
         alt={alt}
+        loading="lazy"
+        decoding="async"
         onError={() => setErr(true)}
         style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: posOrDefault(position), display: "block" }}
       />

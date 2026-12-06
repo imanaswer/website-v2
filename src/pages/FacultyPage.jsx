@@ -136,6 +136,9 @@ function Department({ dept, index }) {
         <Reveal>
           <div style={{ display: "flex", alignItems: "baseline", gap: "1.2rem", marginBottom: "var(--space-10)" }}>
             <Label>{dept.name}</Label>
+            <span className="label" style={{ color: "var(--text-muted)" }}>
+              {dept.people.length} {dept.people.length === 1 ? "teacher" : "teachers"}
+            </span>
             <span className="rule" style={{ flex: 1 }} />
           </div>
         </Reveal>

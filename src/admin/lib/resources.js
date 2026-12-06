@@ -10,6 +10,8 @@
  * multiple (image only — when adding, several photos may be picked at once; one
  * entry is created per photo, sharing the other fields).
  */
+import { DEPARTMENTS } from "../../lib/faculty.js";
+
 const today = () => new Date().toISOString().slice(0, 10);
 
 export const RESOURCES = [
@@ -35,8 +37,8 @@ export const RESOURCES = [
     fields: [
       { name: "name", label: "Name", type: "text", required: true },
       { name: "designation", label: "Designation", type: "text", half: true, placeholder: "e.g. Senior Mathematics Teacher", help: 'Type exactly "Principal" for the Principal — their name and photo are then used on the Home, Academics and Faculty pages.' },
-      { name: "subject", label: "Primary subject", type: "text", half: true, placeholder: "e.g. Physics" },
-      { name: "department", label: "Department", type: "text", half: true, placeholder: "e.g. Mathematics & Sciences" },
+      { name: "subject", label: "Primary subject", type: "text", half: true, placeholder: "e.g. Physics", help: "Shown under the name on the Faculty page." },
+      { name: "department", label: "Department", type: "select", half: true, options: [{ value: "", label: "Choose a department…" }, ...DEPARTMENTS], help: "Decides which section of the Faculty page this teacher appears in." },
       { name: "experience", label: "Experience", type: "text", half: true, placeholder: "e.g. 18 Years" },
       { name: "photo_url", label: "Photo", type: "image", folder: "faculty", posName: "photo_pos" },
       { name: "bio", label: "Biography", type: "textarea", placeholder: "About this teacher…" },

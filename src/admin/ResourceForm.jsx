@@ -181,6 +181,9 @@ function Field({ field, value, onChange, pos, onPosChange, uploading, onUpload, 
 
   if (field.type === "select") {
     const opts = field.options.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
+    // An older entry may hold a value that isn't an option — show it rather than
+    // silently displaying (and later saving) the first option instead.
+    if (value && !opts.some((o) => o.value === value)) opts.push({ value, label: `${value} (current)` });
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
         <label style={lbl}>{field.label}</label>

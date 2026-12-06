@@ -4,6 +4,7 @@ import { TextLink, Label } from "../components/Ed";
 import { useApi } from "../lib/useApi";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { lines } from "../lib/lists";
+import { departmentOf, subjectOf } from "../lib/faculty";
 import { parseTrailingId, slugify, SITE_NAME } from "../../shared/meta/index.js";
 
 export function FacultyProfilePage({ onNavigate }) {
@@ -12,7 +13,7 @@ export function FacultyProfilePage({ onNavigate }) {
   const { data: f, loading, error } = useApi(id ? `faculty/${id}` : "faculty/0");
   const notFound = !loading && (error || !f);
   const canonical = f ? `${window.location.origin}/faculty/${slugify(f.name)}-${f.id}` : undefined;
-  const role = f && (f.designation || f.subject) ? (f.designation || f.subject) : "";
+  const role = f ? (f.designation || subjectOf(f)) : "";
 
   useDocumentMeta({
     title: f ? [f.name, role, SITE_NAME].filter(Boolean).join(" — ") : `Faculty — ${SITE_NAME}`,
@@ -38,11 +39,11 @@ export function FacultyProfilePage({ onNavigate }) {
   }
 
   const subjects = lines(f.subjects);
-  const subjectItems = subjects.length ? subjects : (f.subject ? [f.subject] : []);
+  const subjectItems = subjects.length ? subjects : (subjectOf(f) ? [subjectOf(f)] : []);
   const languages = lines(f.languages);
 
   const facts = [
-    { label: "Department", value: f.department },
+    { label: "Department", value: departmentOf(f) },
     { label: "Experience", value: f.experience },
     { label: "Languages", value: languages.join(" · ") },
     { label: "Office hours", value: f.office_hours },
