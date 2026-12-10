@@ -291,7 +291,7 @@ function Campus({ onNavigate }) {
 }
 
 /* ─────────────────────  Principal's note (signed letter)  ───────────────────── */
-function Principal({ onNavigate }) {
+function Principal() {
   const { data, loading } = useApi("faculty");
   const principal = principalOf(data);
   return (
@@ -305,19 +305,30 @@ function Principal({ onNavigate }) {
               </div>
             </div>
             <div>
-              <div className="label">From the Principal</div>
-              <p style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.4rem,1.05rem + 1.5vw,2.05rem)", lineHeight: 1.5, fontWeight: 400, color: "var(--text-primary)", marginTop: "1.4rem" }}>
-                I am honoured to lead an institution that has been a beacon of education for over a
-                century and a half — nurturing each child in a serene home of learning, where wisdom
-                grows alongside kindness.
+              <div className="label">From the Principal’s Desk</div>
+              <p style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.4rem,1.05rem + 1.5vw,2.05rem)", lineHeight: 1.4, fontWeight: 400, color: "var(--text-primary)", marginTop: "1.4rem" }}>
+                Welcome to Sri Gujarati Vidhyalaya Higher Secondary School, Calicut.
               </p>
-              <div style={{ marginTop: "2rem", display: "flex", alignItems: "center", gap: "1.2rem", flexWrap: "wrap" }}>
-                <div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", color: "var(--maroon-800)" }}>{principal.name}</div>
-                  <div className="label" style={{ marginTop: "0.2rem" }}>Principal</div>
-                </div>
-                <span aria-hidden style={{ width: 1, height: 34, background: "var(--border-strong)" }} />
-                <TextLink onClick={() => onNavigate("about")}>Read the full message</TextLink>
+              <div style={{ color: "var(--text-secondary)", lineHeight: 1.75, marginTop: "1.2rem", display: "grid", gap: "1rem", maxWidth: "60ch" }}>
+                <p>
+                  For generations, our school has stood for more than academic excellence. We believe
+                  in educating the whole child — pairing strong foundations in learning with character,
+                  creativity and a sense of civic responsibility. Every child who walks through our gates
+                  brings a unique gift, and our purpose is to give each one the care and encouragement
+                  they need to flourish.
+                </p>
+                <p>
+                  Success in school, as in life, grows when teachers and families work hand in hand.
+                  With a committed management, devoted teachers and engaged parents beside us, we prepare
+                  our students not only for examinations, but for a rapidly changing world.
+                </p>
+                <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--text-primary)" }}>
+                  Together, let us inspire young minds to learn, to grow and to achieve.
+                </p>
+              </div>
+              <div style={{ marginTop: "2rem" }}>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", color: "var(--maroon-800)" }}>{principal.name}</div>
+                <div className="label" style={{ marginTop: "0.2rem" }}>Principal</div>
               </div>
             </div>
           </div>
